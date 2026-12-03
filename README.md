@@ -52,6 +52,8 @@ Web 界面展示答案 + 来源；记录日志和 👍👎 反馈
 
 ## 快速开始
 
+> 下面的命令都在**项目根目录**（`README.md` 所在的那一层）里执行，先 `cd` 进去。
+
 ### 1. 环境准备
 
 需要 Python 3.9+。
@@ -81,15 +83,14 @@ copy .env.example .env
 cp .env.example .env
 ```
 
-编辑 `.env`，填入：
+编辑 `.env`，**至少填两个 Key，缺一不可**：
 
-- **对话模型**：任选 OpenAI 兼容接口（DeepSeek / 智谱 / Kimi / 硅基流动）
-- **向量模型**：默认硅基流动 `BAAI/bge-m3`
-- **重排模型**：默认 `BAAI/bge-reranker-v2-m3`（与向量模型同一个 Key）
+- `LLM_API_KEY` —— 对话模型（路由、生成），任选 OpenAI 兼容接口（DeepSeek / 智谱 / Kimi / 硅基流动）
+- `EMB_API_KEY` —— 向量模型（默认硅基流动 `BAAI/bge-m3`），重排 `BAAI/bge-reranker-v2-m3` 也用它
 
 ### 3. 建索引
 
-仓库已附带《操作系统》课件（在 `data/raw/`）作为示例，开箱即可用；想换成你自己的资料，直接替换 `data/raw/` 里的文件即可（支持 `.md` `.txt` `.pdf` `.pptx` `.ppt`，详见 `data/raw/README.md`）。
+仓库已附带《操作系统》课件（在 `data/raw/`，已全部转为 `.pptx`，无需额外安装软件）作为示例，开箱即可用；想换成你自己的资料，直接替换 `data/raw/` 里的文件即可（支持 `.md` `.txt` `.pdf` `.pptx` `.ppt`，详见 `data/raw/README.md`）。
 
 先只看切片效果（不调向量接口，无需 Key）：
 
@@ -114,6 +115,8 @@ python app.py --share
 # 指定端口
 python app.py --port 8000
 ```
+
+> 注：`--share` 生成公网链接需联网下载内网穿透组件，国内直连网络常会失败；本地访问 `python app.py` 不受影响。
 
 命令行直接问：
 
