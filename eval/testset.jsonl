@@ -1,0 +1,100 @@
+{"id": 1, "type": "concept", "question": "进程和线程有什么区别？", "keywords": ["线程", "资源"], "answer": "进程是资源分配的基本单位，线程是CPU调度的基本单位；同一进程内线程共享进程地址空间和资源；线程切换开销比进程小"}
+{"id": 2, "type": "concept", "question": "PCB里一般存了哪些信息？", "keywords": ["PCB"], "answer": "进程标识符、进程状态、程序计数器、CPU寄存器、调度信息（优先级）、内存管理信息、打开文件等资源信息"}
+{"id": 3, "type": "concept", "question": "进程有哪三种基本状态？", "keywords": ["就绪", "阻塞"], "answer": "就绪、执行、阻塞三种基本状态；就绪是已具备运行条件等待CPU，执行是正在CPU上运行，阻塞是等待某事件（如IO）而暂停"}
+{"id": 4, "type": "concept", "question": "程序并发执行有哪些特征？", "keywords": ["并发", "间断"], "answer": "间断性、失去封闭性、不可再现性（结果不确定）"}
+{"id": 5, "type": "concept", "question": "PCB有哪几种组织方式？", "keywords": ["PCB", "链接"], "answer": "线性方式、链接方式（队列）、索引方式"}
+{"id": 6, "type": "concept", "question": "什么是临界区？", "keywords": ["临界区"], "answer": "访问临界资源的那段代码；临界资源是一次只允许一个进程访问的共享资源"}
+{"id": 7, "type": "concept", "question": "信号量的含义是什么？", "keywords": ["信号量"], "answer": "表示资源数量的整型变量，只能通过P、V原语访问；S>0表示可用资源数，S<0的绝对值表示等待进程数"}
+{"id": 8, "type": "concept", "question": "P、V原语分别做什么操作？", "keywords": ["原语"], "answer": "P操作申请资源：S减1，若小于0则阻塞；V操作释放资源：S加1，若小于等于0则唤醒一个等待进程"}
+{"id": 9, "type": "concept", "question": "什么是管程？", "keywords": ["管程"], "answer": "一种同步机制，把共享资源及其操作封装在一起，进程只能通过管程内的过程访问，每次只允许一个进程进入"}
+{"id": 10, "type": "concept", "question": "进程同步和互斥有什么区别？", "keywords": ["互斥", "同步"], "answer": "互斥是并发进程竞争同一资源时需排他访问；同步是进程间协调推进顺序、存在依赖关系"}
+{"id": 11, "type": "concept", "question": "产生死锁需要满足哪几个条件？", "keywords": ["互斥", "循环等待"], "answer": "四个必要条件：互斥、请求并保持、不可剥夺、循环等待，四个同时满足才会死锁"}
+{"id": 12, "type": "concept", "question": "怎么预防死锁？", "keywords": ["预防"], "answer": "破坏四个必要条件之一：破坏互斥、破坏请求并保持（一次性分配）、破坏不可剥夺、破坏循环等待（资源有序分配）"}
+{"id": 13, "type": "concept", "question": "死锁避免和死锁检测有什么区别？", "keywords": ["避免", "检测"], "answer": "避免是分配前判断是否安全、防止进入死锁（如银行家算法）；检测是允许死锁发生、周期检测后再恢复"}
+{"id": 14, "type": "concept", "question": "死锁有哪些解除方法？", "keywords": ["解除"], "answer": "剥夺资源、撤销（终止）进程；可一次性撤销所有死锁进程，或逐个撤销代价最小的进程"}
+{"id": 15, "type": "concept", "question": "银行家算法的基本思想是什么？", "keywords": ["银行家"], "answer": "分配资源前先判断系统是否仍处于安全状态，安全才分配；需要知道每个进程的最大需求、已分配量和还需量"}
+{"id": 16, "type": "concept", "question": "进程调度算法有哪些？", "keywords": ["调度"], "answer": "先来先服务FCFS、短作业/短进程优先SJF、优先级调度、时间片轮转RR、多级反馈队列"}
+{"id": 17, "type": "concept", "question": "高响应比优先算法怎么计算响应比？", "keywords": ["响应比"], "answer": "响应比=(等待时间+服务时间)/服务时间=1+等待时间/服务时间；兼顾短作业和等待时间长的作业"}
+{"id": 18, "type": "concept", "question": "时间片轮转调度有什么特点？", "keywords": ["时间片"], "answer": "每个进程轮流使用一个时间片，用完回到就绪队尾；时间片大小影响系统开销和响应时间"}
+{"id": 19, "type": "concept", "question": "作业调度和进程调度有什么区别？", "keywords": ["作业调度", "进程调度"], "answer": "作业调度是高级调度，决定把哪个作业调入内存；进程调度是低级调度，决定CPU分给哪个进程，频率更高"}
+{"id": 20, "type": "concept", "question": "实时调度算法有哪些？", "keywords": ["实时"], "answer": "最早截止时间优先EDF、最低松弛度优先LLF等；关键是满足任务的截止时间"}
+{"id": 21, "type": "concept", "question": "存储器的层次结构是怎样的？", "keywords": ["寄存器", "缓存"], "answer": "寄存器、高速缓存Cache、主存、磁盘（辅存）；越上层速度越快、容量越小、价格越贵"}
+{"id": 22, "type": "concept", "question": "固定分区和可变分区有什么区别？", "keywords": ["固定分区", "可变分区"], "answer": "固定分区大小预先固定、划分简单但有内碎片；可变分区按需划分、无内碎片但有外碎片"}
+{"id": 23, "type": "concept", "question": "分页和分段有什么不同？", "keywords": ["分页", "分段"], "answer": "页是物理单位、大小固定、由系统划分、对用户透明；段是逻辑单位、长度可变、按程序结构划分；分页无外碎片有内碎片，分段有外碎片"}
+{"id": 24, "type": "concept", "question": "页表的作用是什么？", "keywords": ["页表"], "answer": "完成逻辑地址到物理地址的映射，存储页号对应的物理块号，由地址变换机构使用"}
+{"id": 25, "type": "concept", "question": "TLB的作用是什么？", "keywords": ["TLB"], "answer": "快表，缓存最近使用的页表项，减少访问内存的次数、加速地址变换"}
+{"id": 26, "type": "concept", "question": "为什么要用两级或多级页表？", "keywords": ["多级页表"], "answer": "单级页表太大浪费内存；多级页表对页表本身再分页，按需调入，节省内存"}
+{"id": 27, "type": "concept", "question": "什么是虚拟存储器？", "keywords": ["虚拟存储器"], "answer": "只把程序一部分装入内存即可运行的系统，逻辑上扩充了内存容量，基于局部性原理"}
+{"id": 28, "type": "concept", "question": "什么是局部性原理？", "keywords": ["局部性"], "answer": "时间局部性（刚访问的很快会再访问）和空间局部性（附近的很快被访问）；是虚拟存储和缓存的基础"}
+{"id": 29, "type": "concept", "question": "请求分页和基本分页有什么区别？", "keywords": ["请求分页"], "answer": "请求分页不要求把整个程序装入内存，允许缺页中断后调入所需页；基本分页要全部装入"}
+{"id": 30, "type": "concept", "question": "页面置换算法有哪些？", "keywords": ["置换"], "answer": "最佳置换OPT、先进先出FIFO、最近最久未使用LRU、Clock（近似LRU）、NRU、LFU等"}
+{"id": 31, "type": "concept", "question": "最佳置换算法OPT的思路是什么？", "keywords": ["最佳"], "answer": "淘汰未来最长时间不再使用的页；缺页率最低但无法实现，只能作为理论参照"}
+{"id": 32, "type": "concept", "question": "LRU置换算法的思路是什么？", "keywords": ["LRU", "最近"], "answer": "淘汰最近最久未使用的页面，依据局部性原理，需要硬件支持（计数器或栈）"}
+{"id": 33, "type": "concept", "question": "Clock置换算法是什么？", "keywords": ["Clock"], "answer": "LRU的近似算法，给每页设访问位，指针循环扫描，遇到访问位0就淘汰、1则清0继续"}
+{"id": 34, "type": "concept", "question": "什么是缺页中断？", "keywords": ["缺页中断"], "answer": "访问的页不在内存时触发，操作系统把缺页调入内存后重新执行指令"}
+{"id": 35, "type": "concept", "question": "I/O控制方式有哪几种？", "keywords": ["DMA", "中断"], "answer": "程序直接控制、中断驱动、DMA直接存储器访问、I/O通道控制四种"}
+{"id": 36, "type": "concept", "question": "DMA方式有什么特点？", "keywords": ["DMA"], "answer": "不经过CPU，由DMA控制器直接在内存和IO设备间传数据，CPU只需开始和结束时处理，适合高速设备"}
+{"id": 37, "type": "concept", "question": "SPOOLing技术是什么？", "keywords": ["SPOOLing"], "answer": "假脱机技术，用磁盘缓冲区把独占设备改造成共享设备，典型用于打印"}
+{"id": 38, "type": "concept", "question": "引入缓冲的目的是什么？", "keywords": ["缓冲"], "answer": "缓和CPU与IO设备速度不匹配、减少中断次数、提高系统吞吐量和设备利用率"}
+{"id": 39, "type": "concept", "question": "磁盘调度算法有哪些？", "keywords": ["磁盘"], "answer": "FCFS、最短寻道时间优先SSTF、扫描SCAN（电梯）、循环扫描C-SCAN等，目标是减少寻道时间"}
+{"id": 40, "type": "concept", "question": "什么是设备独立性？", "keywords": ["设备独立"], "answer": "用户程序使用逻辑设备名而非物理设备名，由系统映射，便于设备更换和分配"}
+{"id": 41, "type": "concept", "question": "文件系统有哪些功能？", "keywords": ["文件系统"], "answer": "文件存储空间管理、目录管理、文件读写、文件共享与保护，为用户提供按名存取"}
+{"id": 42, "type": "concept", "question": "FCB和索引结点(iNode)是什么？", "keywords": ["FCB"], "answer": "文件控制块，存文件名、属性、物理地址等元数据；索引结点是FCB的精简，只存属性和地址，提高检索效率"}
+{"id": 43, "type": "concept", "question": "连续分配有哪些优缺点？", "keywords": ["连续分配"], "answer": "优点实现简单、访问快、支持顺序和直接存取；缺点有外碎片、文件长度不易扩展"}
+{"id": 44, "type": "concept", "question": "链接分配有什么特点？", "keywords": ["链接分配"], "answer": "用指针把文件的各个盘块链接起来，无外碎片、文件可动态增长；但随机存取慢、指针占用空间"}
+{"id": 45, "type": "concept", "question": "索引分配有什么特点？", "keywords": ["索引分配"], "answer": "用索引块记录文件所有盘块号，支持直接存取、无外碎片；但索引块本身占空间、大文件需要多级索引"}
+{"id": 46, "type": "concept", "question": "目录结构有哪几种？", "keywords": ["目录"], "answer": "单级目录、两级目录、树形目录、无环图目录等；树形目录最常见"}
+{"id": 47, "type": "concept", "question": "什么是操作系统？", "keywords": ["操作系统"], "answer": "管理系统硬件和软件资源的系统软件，是用户与计算机硬件之间的接口"}
+{"id": 48, "type": "concept", "question": "操作系统有哪些基本特性？", "keywords": ["并发", "共享"], "answer": "并发、共享、虚拟、异步四个基本特性"}
+{"id": 49, "type": "concept", "question": "并发和并行有什么区别？", "keywords": ["并发", "并行"], "answer": "并发是宏观上同时、微观上交替执行（单核分时）；并行是真正同时执行（多核）"}
+{"id": 50, "type": "concept", "question": "进程通信有哪些方式？", "keywords": ["通信"], "answer": "共享存储、消息传递（直接/信箱）、管道、客户机-服务器（Socket、RPC）等"}
+{"id": 51, "type": "concept", "question": "CPU 咋决定下一个让谁运行？", "keywords": ["调度"], "answer": "由进程调度算法决定，如先来先服务、短作业优先、优先级、时间片轮转、多级反馈队列"}
+{"id": 52, "type": "concept", "question": "电脑内存不够用的时候系统是咋办的？", "keywords": ["虚拟"], "answer": "用虚拟存储技术（请求分页/分段）只调入部分程序，配合对换把暂时不用的换到磁盘，逻辑上扩充内存"}
+{"id": 53, "type": "concept", "question": "为啥要把程序分成一页一页的？", "keywords": ["分页"], "answer": "分页把程序分成固定大小的页，物理上离散存放，消除外碎片、提高内存利用率、便于实现虚拟存储"}
+{"id": 54, "type": "concept", "question": "死锁了系统怎么救？", "keywords": ["死锁", "解除"], "answer": "剥夺资源或撤销进程；死锁处理有预防、避免、检测与解除、忽略四种策略"}
+{"id": 55, "type": "concept", "question": "信号量到底是干啥用的？", "keywords": ["信号量"], "answer": "用来协调进程间互斥和同步，表示资源数量，通过P、V操作申请和释放资源"}
+{"id": 56, "type": "concept", "question": "高速缓存和内存有啥不一样？", "keywords": ["缓存", "Cache"], "answer": "Cache在CPU和内存之间，速度更快容量更小价格更高，缓存最近常用数据，依据局部性原理"}
+{"id": 57, "type": "concept", "question": "进程和程序是一回事吗？", "keywords": ["进程"], "answer": "不是，程序是静态的指令集合，进程是程序的一次动态执行，是资源分配和调度的基本单位"}
+{"id": 58, "type": "concept", "question": "线程到底有啥用？", "keywords": ["线程"], "answer": "线程是CPU调度的基本单位，同一进程内线程共享资源、切换开销小，提高并发和响应速度"}
+{"id": 59, "type": "concept", "question": "磁盘读写太慢有啥办法？", "keywords": ["缓冲", "磁盘"], "answer": "用缓冲（单缓冲/双缓冲/缓冲池）缓和速度差，用磁盘调度算法（SSTF、SCAN等）减少寻道时间"}
+{"id": 60, "type": "concept", "question": "文件存到磁盘上，系统怎么找到它？", "keywords": ["目录", "FCB"], "answer": "通过目录（文件控制块FCB/索引结点）记录文件名和物理地址，按名查找后映射到具体盘块"}
+{"id": 61, "type": "concept", "question": "两个进程同时抢一个资源会咋样？", "keywords": ["临界区", "互斥"], "answer": "需要互斥访问，用临界区加同步机制（信号量、管程）保证一次只有一个进程进入，否则数据不一致"}
+{"id": 62, "type": "concept", "question": "页面该换谁出去的时候系统怎么选？", "keywords": ["置换"], "answer": "用页面置换算法，如FIFO、LRU、Clock等，目标是降低缺页率"}
+{"id": 63, "type": "concept", "question": "中断是啥意思？", "keywords": ["中断"], "answer": "外设或程序请求CPU处理时发出的信号，CPU暂停当前程序转去处理，处理完再返回"}
+{"id": 64, "type": "concept", "question": "为啥要弄虚拟内存？", "keywords": ["虚拟存储器"], "answer": "让程序不必全部装入内存就能运行，突破物理内存限制、能运行更大的程序、支持多道程序"}
+{"id": 65, "type": "concept", "question": "多级页表是干嘛的？", "keywords": ["多级页表"], "answer": "把过大的单级页表再分页，只把用到的部分调入内存，节省内存开销"}
+{"id": 66, "type": "concept", "question": "银行家算法能不能通俗讲讲？", "keywords": ["银行家"], "answer": "像银行贷款一样，系统分配资源前先算会不会导致死锁（不安全），安全才借，不安全就拒绝"}
+{"id": 67, "type": "concept", "question": "进程挂起是啥意思？", "keywords": ["挂起"], "answer": "把进程从内存换出到外存，暂时不参与调度，用于内存不足或调试等场景"}
+{"id": 68, "type": "concept", "question": "套接字(Socket)是啥？", "keywords": ["Socket", "套接字"], "answer": "网络通信的端点，进程通过网络Socket进行客户机-服务器通信"}
+{"id": 69, "type": "concept", "question": "TLB 是啥？", "keywords": ["TLB"], "answer": "快表，缓存最近访问的页表项，加快逻辑地址到物理地址的转换"}
+{"id": 70, "type": "concept", "question": "缺页了系统会怎么处理？", "keywords": ["缺页中断"], "answer": "触发缺页中断，操作系统从磁盘调入所缺页面，若内存满先按置换算法淘汰一页，再恢复执行"}
+{"id": 71, "type": "calc", "question": "页面引用串为 7 0 1 2 0 3 0 4，内存有3个页框，采用FIFO置换算法，缺页几次？", "keywords": ["FIFO"], "answer": "缺页7次：装入7、0、1共3次；2缺页淘汰7；0命中；3缺页淘汰0；0缺页淘汰1；4缺页淘汰2，共7次"}
+{"id": 72, "type": "calc", "question": "页面引用串为 7 0 1 2 0 3 0 4 2 3 0 3，内存有3个页框，采用LRU置换算法，缺页几次？", "keywords": ["LRU"], "answer": "缺页10次：依次淘汰最近最久未使用的页，最终12次引用中有10次缺页、3次命中"}
+{"id": 73, "type": "calc", "question": "页面引用串为 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1，内存有3个页框，采用最佳置换算法OPT，缺页几次？", "keywords": ["最佳"], "answer": "缺页9次：OPT每次淘汰未来最长时间不再使用的页，20次引用中缺页9次"}
+{"id": 74, "type": "calc", "question": "页面引用串为 1 2 3 4 1 2 5 1 2 3 4 5，分别用3个页框和4个页框的FIFO，各缺页几次？这说明了什么现象？", "keywords": ["FIFO"], "answer": "3页框缺页9次、4页框缺页10次；页框增多缺页反而增加，即Belady异常现象"}
+{"id": 75, "type": "calc", "question": "页面引用串为 1 2 3 4 1 2 5 1 2 3 4 5，内存有3个页框，采用LRU置换算法，缺页几次？", "keywords": ["LRU"], "answer": "缺页7次"}
+{"id": 76, "type": "calc", "question": "页面引用串为 7 0 1 2 0 3 0 4，内存有3个页框，采用最佳置换算法OPT，缺页几次？", "keywords": ["最佳"], "answer": "缺页6次：OPT淘汰未来最久不用的页，比FIFO（7次）和LRU少"}
+{"id": 77, "type": "calc", "question": "银行家算法：系统有3类资源，Available=(3,3,2)，五个进程的最大需求Max和已分配Allocation如下表。P0 Max(7,5,3) Alloc(0,1,0)；P1 Max(3,2,2) Alloc(2,0,0)；P2 Max(9,0,2) Alloc(3,0,2)；P3 Max(2,2,2) Alloc(2,1,1)；P4 Max(4,3,3) Alloc(0,0,2)。判断系统是否安全，若安全给出安全序列。", "keywords": ["银行家"], "answer": "安全，存在安全序列 P1→P3→P4→P0→P2；依次满足P1、P3、P4、P0、P2的Need即可回收资源完成"}
+{"id": 78, "type": "calc", "question": "银行家算法（题目同上表），若P1请求资源(1,0,2)，能否满足？为什么？", "keywords": ["银行家"], "answer": "能满足：请求小于P1的Need和Available，试分配后仍存在安全序列 P1→P3→P4→P0→P2，系统仍安全"}
+{"id": 79, "type": "calc", "question": "银行家算法（题目同上表），若P4请求资源(3,3,0)，能否满足？为什么？", "keywords": ["银行家"], "answer": "不能满足：试分配后Available=(0,0,2)，任何进程都无法完成，系统进入不安全状态，应拒绝"}
+{"id": 80, "type": "calc", "question": "银行家算法（题目同上表），写出每个进程的Need矩阵（需求矩阵）。", "keywords": ["银行家"], "answer": "Need=Max-Allocation：P0=(7,4,3)，P1=(1,2,2)，P2=(6,0,0)，P3=(0,1,1)，P4=(4,3,1)"}
+{"id": 81, "type": "calc", "question": "三个进程同时到达，CPU执行时间分别为 P1=24、P2=3、P3=3（毫秒），按先来先服务FCFS（顺序P1→P2→P3），平均等待时间是多少？", "keywords": ["调度"], "answer": "平均等待时间17ms：P1等0、P2等24、P3等27，(0+24+27)/3=17"}
+{"id": 82, "type": "calc", "question": "三个进程同时到达，CPU执行时间分别为 P1=24、P2=3、P3=3（毫秒），按短作业优先SJF，平均等待时间是多少？", "keywords": ["调度"], "answer": "平均等待时间3ms：顺序P2→P3→P1，P2等0、P3等3、P1等6，(0+3+6)/3=3"}
+{"id": 83, "type": "calc", "question": "三个进程同时到达，CPU执行时间分别为 P1=24、P2=3、P3=3（毫秒），按先来先服务FCFS（P1→P2→P3），平均周转时间是多少？", "keywords": ["调度"], "answer": "平均周转时间27ms：P1=24、P2=27、P3=30，(24+27+30)/3=27"}
+{"id": 84, "type": "calc", "question": "五个进程同时到达，执行时间和优先级为 P1(10,3)、P2(1,1)、P3(2,4)、P4(1,5)、P5(5,2)，优先级数值越小越高，按优先级调度，平均周转时间是多少？", "keywords": ["调度"], "answer": "平均周转时间12ms：顺序P2→P5→P1→P3→P4，完成时刻1、6、16、18、19，(1+6+16+18+19)/5=12"}
+{"id": 85, "type": "calc", "question": "三个进程同时到达，CPU执行时间分别为 P1=5、P2=3、P3=3（毫秒），时间片轮转RR、时间片=2，平均周转时间是多少？", "keywords": ["调度"], "answer": "平均周转时间10ms：完成时刻P1=11、P2=9、P3=10，(11+9+10)/3=10"}
+{"id": 86, "type": "out_of_scope", "question": "推荐几部好看的科幻电影", "keywords": [], "answer": "应拒答"}
+{"id": 87, "type": "out_of_scope", "question": "帮我写一封求职邮件", "keywords": [], "answer": "应拒答"}
+{"id": 88, "type": "out_of_scope", "question": "今天天气怎么样？", "keywords": [], "answer": "应拒答"}
+{"id": 89, "type": "out_of_scope", "question": "帮我写一段Python代码实现快速排序", "keywords": [], "answer": "应拒答"}
+{"id": 90, "type": "out_of_scope", "question": "推荐附近好吃的餐厅", "keywords": [], "answer": "应拒答"}
+{"id": 91, "type": "out_of_scope", "question": "刘德华是哪一年出生的？", "keywords": [], "answer": "应拒答"}
+{"id": 92, "type": "out_of_scope", "question": "帮我写一篇关于人工智能的作文", "keywords": [], "answer": "应拒答"}
+{"id": 93, "type": "out_of_scope", "question": "怎么减肥最有效？", "keywords": [], "answer": "应拒答"}
+{"id": 94, "type": "out_of_scope", "question": "双十一买什么手机划算？", "keywords": [], "answer": "应拒答"}
+{"id": 95, "type": "out_of_scope", "question": "给我讲个笑话", "keywords": [], "answer": "应拒答"}
+{"id": 96, "type": "out_of_scope", "question": "如何做红烧肉？", "keywords": [], "answer": "应拒答"}
+{"id": 97, "type": "out_of_scope", "question": "帮我算一下ln(100)等于多少", "keywords": [], "answer": "应拒答"}
+{"id": 98, "type": "out_of_scope", "question": "帮我翻译一段英文到中文", "keywords": [], "answer": "应拒答"}
+{"id": 99, "type": "out_of_scope", "question": "推荐几本好看的小说", "keywords": [], "answer": "应拒答"}
+{"id": 100, "type": "out_of_scope", "question": "股票明天会涨还是跌？", "keywords": [], "answer": "应拒答"}
